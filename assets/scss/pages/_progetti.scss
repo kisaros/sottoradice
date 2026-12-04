@@ -78,3 +78,12 @@
     font-weight: 700;
   }
 }
+
+.hero {
+  figure, img {
+    max-height: 300px;
+    @media (min-width: 768px) {
+      max-height: 400px;
+    }
+  }
+}

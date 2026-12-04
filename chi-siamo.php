@@ -38,9 +38,9 @@ include_once 'partials/head.php';
                         studenti, per
                         tutti.</h2>
                 </div>
-                <figure class="col-12 col-md-6">
+                <figure class="col-12 col-md-6 mb-0">
                     <img src="<?php echo $dominio ?>assets/images/idea.svg"
-                         class="h-100 w-100 object-cover"
+                         class="h-100 w-100 object-contain"
                          alt="Sottoradice, la matematica fatta da noi.">
                 </figure>
             </div>

@@ -113,26 +113,26 @@ include_once 'partials/head.php';
 
 <?php include 'partials/navbar.php'; ?>
 
-<main class="">
+<main class="progetti-page">
     <header class="bg-waves-purple">
         <div class="container">
-            <div class="hero row align-items-center position-relative mb-5" style="margin-top: 80px">
+            <div class="hero row align-items-center position-relative mt-5 mt-lg-4 mb-4">
                 <div class="col-12 col-md-6">
                     <h6 class="text-uppercase text-left mx-auto">
                         Progetti
                     </h6>
                     <h1 class="serif font-weight-700 text-left px-0">
-                        <span class="text-pink">Cosa abbiamo fatto</span><br>
+                        <span class="text-pink">Cosa abbiamo fatto</span><br class="d-none d-lg-block">
                         <span class="">e cosa stiamo facendo.</span>
                     </h1>
-                    <h2 class="serif font-weight-300 text-black-80 text-left pb-4 px-0 mb-0">
+                    <h2 class="serif font-weight-300 text-black-80 text-left pb-4 pb-md-0 px-0 mb-0">
                         Matematica da costruire, esplorare e condividere. Dai laboratori ai giochi interattivi, ogni
                         progetto nasce da un'esperienza reale in classe.
                     </h2>
                 </div>
-                <figure class="col-12 col-md-6">
+                <figure class="col-12 col-md-6 mb-0">
                     <img src="<?php echo $dominio ?>assets/images/cloud_library.svg"
-                         class="h-100 w-100 object-cover"
+                         class="h-100 w-100 object-contain"
                          alt="Sottoradice, la matematica fatta da noi.">
                 </figure>
             </div>

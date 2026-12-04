@@ -149,8 +149,8 @@ include_once '../partials/head.php';
 <main>
     <header class="bg-light">
         <div class="container">
-            <div class="row align-items-lg-center mx-0 my-5">
-                <div class="hero col-12 col-lg-6 pl-lg-0">
+            <div class="row align-items-md-center pt-5 pt-md-0 pb-4 pb-md-0 mx-0 my-5">
+                <div class="hero col-12 col-md-6 pl-0 pr-0 pr-md-3 pb-3 pb-md-0">
                     <?php
                     $heroColor = $project['slug'] === 'la-tombola-matematica'
                             ? 'success-dark'
@@ -191,7 +191,7 @@ include_once '../partials/head.php';
                     </div>
                 </div>
 
-                <div class="hero col-12 col-lg-6 bg-waves-<?= htmlspecialchars($heroColor) ?>">
+                <div class="hero col-12 col-md-6 bg-waves-<?= htmlspecialchars($heroColor) ?>">
                     <figure class="project-image my-3">
                         <img src="<?= $dominio . htmlspecialchars($project['hero_image']) ?>"
                              class="h-100 w-100 object-contain object-center"
