@@ -119,8 +119,8 @@ h1 {
     line-height: 50px;
   }
   @media (min-width: 1200px) {
-    font-size: 48px;
-    line-height: 60px;
+    font-size: 46px;
+    line-height: 56px;
   }
 }
 
@@ -141,8 +141,8 @@ h2 {
   @media (min-width: 1200px) {
     padding: 4px 0 34px !important;
     margin-top: 34px;
-    font-size: 38px;
-    line-height: 48px;
+    font-size: 36px;
+    line-height: 46px;
   }
 }
 
@@ -164,18 +164,30 @@ h2 {
 }
 
 .hero {
+  h1 {
+    font-size: 35px;
+    line-height: 45px;
+    @media (min-width: 768px) {
+      font-size: 40px;
+      line-height: 45px;
+    }
+    @media (min-width: 1200px) {
+      font-size: 46px;
+      line-height: 51px;
+    }
+  }
   h2 {
     margin-top: 0px;
     padding-top: 0 !important;
     font-size: 20px;
-    line-height: 30px;
+    line-height: 25px;
     @media (min-width: 768px) {
       font-size: 20px;
-      line-height: 30px;
+      line-height: 25px;
     }
     @media (min-width: 1200px) {
-      font-size: 23px;
-      line-height: 35px;
+      font-size: 20px;
+      line-height: 25px;
     }
   }
 }

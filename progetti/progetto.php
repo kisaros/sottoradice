@@ -147,55 +147,57 @@ include_once '../partials/head.php';
 <?php else: ?>
 
 <main>
-    <header class="">
-        <div class="container pt-5">
-            <div class="hero mb-4">
-                <?php
-                $heroColor = $project['slug'] === 'la-tombola-matematica'
-                        ? 'success-dark'
-                        : $color;
-                ?>
+    <header class="bg-light">
+        <div class="container">
+            <div class="row align-items-lg-center mx-0 my-5">
+                <div class="hero col-12 col-lg-6 pl-lg-0">
+                    <?php
+                    $heroColor = $project['slug'] === 'la-tombola-matematica'
+                            ? 'success-dark'
+                            : $color;
+                    ?>
 
-                <small class="text-<?= htmlspecialchars($heroColor) ?> font-weight-500 d-flex align-items-center justify-content-start mb-2">
-                    <span class="rounded-xsmall bg-<?= htmlspecialchars($heroColor) ?> mr-3"></span>
-                    <span class="text-uppercase">
+                    <small class="text-<?= htmlspecialchars($heroColor) ?> font-weight-500 d-flex align-items-center justify-content-start mb-2">
+                        <span class="rounded-xsmall bg-<?= htmlspecialchars($heroColor) ?> mr-3"></span>
+                        <span class="text-uppercase">
                         <?= htmlspecialchars($project['category_name']) ?>
                     </span>
-                </small>
-                <h1 class="serif font-weight-700 text-left px-0">
-                    <?= $project['hero_title'] ?>
-                </h1>
-                <h2 class="serif font-weight-300 text-secondary text-left pb-4 px-0">
-                    <?= htmlspecialchars($project['subtitle']) ?>
-                </h2>
-                <div class="d-flex flex-wrap align-items-center justify-content-start">
-                    <?php foreach ($teachers as $teacher): ?>
-                        <small class="bg-purple-25 text-purple px-3 rounded-pill mb-2 mr-3">
-                            <?= htmlspecialchars(
-                                trim(
-                                    ($teacher['title'] ?? '') . ' ' .
-                                    $teacher['first_name'] . ' ' .
-                                    $teacher['last_name']
-                                )
-                            ) ?>
-                        </small>
-                    <?php endforeach; ?>
+                    </small>
+                    <h1 class="serif font-weight-700 text-left px-0">
+                        <?= $project['hero_title'] ?>
+                    </h1>
+                    <h2 class="serif font-weight-300 text-secondary text-left pb-4 px-0">
+                        <?= htmlspecialchars($project['subtitle']) ?>
+                    </h2>
+                    <div class="d-flex flex-wrap align-items-center justify-content-start">
+                        <?php foreach ($teachers as $teacher): ?>
+                            <small class="bg-purple-25 text-purple px-3 rounded-pill mb-2 mr-3">
+                                <?= htmlspecialchars(
+                                        trim(
+                                                ($teacher['title'] ?? '') . ' ' .
+                                                $teacher['first_name'] . ' ' .
+                                                $teacher['last_name']
+                                        )
+                                ) ?>
+                            </small>
+                        <?php endforeach; ?>
 
-                    <?php foreach ($classes as $class): ?>
-                        <small class="bg-success-25 text-success px-3 rounded-pill mb-2 mr-3">
-                            Classe <?= htmlspecialchars($class['name']) ?>
-                            – a.s. <?= htmlspecialchars($project['school_year']) ?>
-                        </small>
-                    <?php endforeach; ?>
+                        <?php foreach ($classes as $class): ?>
+                            <small class="bg-success-25 text-success px-3 rounded-pill mb-2 mr-3">
+                                Classe <?= htmlspecialchars($class['name']) ?>
+                                – a.s. <?= htmlspecialchars($project['school_year']) ?>
+                            </small>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
-            </div>
 
-            <div class="hero bg-waves-<?= htmlspecialchars($heroColor) ?> mb-5">
-                <figure class="project-image">
-                    <img src="<?= $dominio . htmlspecialchars($project['hero_image']) ?>"
-                         class="h-100 w-100 object-contain object-center"
-                         alt="<?= htmlspecialchars($project['title']) ?>">
-                </figure>
+                <div class="hero col-12 col-lg-6 bg-waves-<?= htmlspecialchars($heroColor) ?>">
+                    <figure class="project-image my-3">
+                        <img src="<?= $dominio . htmlspecialchars($project['hero_image']) ?>"
+                             class="h-100 w-100 object-contain object-center"
+                             alt="<?= htmlspecialchars($project['title']) ?>">
+                    </figure>
+                </div>
             </div>
         </div>
     </header>
@@ -221,7 +223,9 @@ include_once '../partials/head.php';
             <?php endif; ?>
 
             <?php if (!empty($section['subcontent'])): ?>
-                <?= $section['subcontent'] ?>
+                <div class="text-p-plus mb-4">
+                    <?= $section['subcontent'] ?>
+                </div>
             <?php endif; ?>
 
         </section>

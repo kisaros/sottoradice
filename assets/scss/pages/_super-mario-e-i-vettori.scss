@@ -1,0 +1,144 @@
+.sm-project {
+  [hidden] {
+    display: none !important;
+  }
+
+  a, button {
+    word-break: normal;
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid $purple;
+    outline-offset: 3px;
+  }
+
+  .sm-resource, .sm-sheet {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sm-resource-text {
+    flex: 1;
+    min-width: 0;
+
+    p {
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  .sm-resource > .fa-regular {
+    flex-shrink: 0;
+    color: $purple;
+  }
+
+  .sm-resource-meta {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-shrink: 0;
+  }
+
+  .sm-role {
+    background: rgba($purple, .06);
+    border-radius: .5rem;
+  }
+
+  .sm-role > .fa-solid {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    margin-bottom: .75rem;
+  }
+
+  .sm-role h3 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    margin: 0 0 .5rem;
+  }
+
+  .sm-role p {
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .sm-sheet {
+    color: $text-color;
+
+    &:hover {
+      background: rgba($purple, .06);
+      border-color: $purple !important;
+    }
+  }
+
+  .sm-number {
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: $purple;
+  }
+
+  .sm-action {
+    background: white;
+    border: 1px solid $purple;
+    color: $purple;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    padding: .5rem 1rem;
+    border-radius: .25rem;
+
+    &:hover {
+      background: rgba($purple, .08);
+    }
+  }
+
+  .sm-controls {
+    border: 1px solid $border-color;
+    border-radius: .5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sm-controls legend {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .sm-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+
+    label {
+      margin: 0;
+    }
+
+    input {
+      accent-color: $purple;
+    }
+  }
+
+  #sm-ggb {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #sm-status:empty {
+    display: none;
+  }
+
+  @media(max-width: 575px) {
+    .sm-resource {
+      gap: .65rem;
+    }
+    .sm-resource > .fa-regular {
+      display: none;
+    }
+    .sm-resource-meta {
+      gap: .35rem;
+    }
+  }
+}
