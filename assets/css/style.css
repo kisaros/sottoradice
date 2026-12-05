@@ -7227,10 +7227,13 @@ quote {
 .project-text strong {
   font-weight: 700; }
 
-.hero figure, .hero img {
-  max-height: 300px; }
+.hero figure {
+  max-height: 200px; }
   @media (min-width: 768px) {
-    .hero figure, .hero img {
+    .hero figure {
+      max-height: 300px; } }
+  @media (min-width: 992px) {
+    .hero figure {
       max-height: 400px; } }
 
 .scompolab-section {

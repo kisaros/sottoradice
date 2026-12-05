@@ -191,10 +191,13 @@ include_once '../partials/head.php';
                     </div>
                 </div>
 
-                <div class="hero col-12 col-md-6 bg-waves-<?= htmlspecialchars($heroColor) ?>">
-                    <figure class="project-image my-3">
+
+                <?php $heroCover = ($project['hero_image_fit'] ?? 'contain') === 'cover' ?>
+
+                <div class="hero col-12 col-md-6 <?= $heroCover ? 'p-0 ' : '' ?>bg-waves-<?= htmlspecialchars($heroColor) ?>">
+                    <figure class="project-image <?= $heroCover ? 'my-0' : 'my-3' ?>">
                         <img src="<?= $dominio . htmlspecialchars($project['hero_image']) ?>"
-                             class="h-100 w-100 object-contain object-center"
+                             class="h-100 w-100 <?= $heroCover ? 'object-cover' : 'object-contain' ?> object-center"
                              alt="<?= htmlspecialchars($project['title']) ?>">
                     </figure>
                 </div>
