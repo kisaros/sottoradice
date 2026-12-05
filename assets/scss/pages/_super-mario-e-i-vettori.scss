@@ -94,6 +94,63 @@
     }
   }
 
+  .sm-summary {
+    display: flex;
+    background: rgba($purple, .04);
+    padding: 1.5rem 0;
+  }
+
+  .sm-summary-item {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding: .5rem;
+    font-weight: 400;
+
+    & + .sm-summary-item {
+      border-left: 1px solid $border-color;
+    }
+  }
+
+  .sm-summary-number {
+    display: block;
+    font-size: 2.75rem;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: .4rem;
+  }
+
+  .sm-quote {
+    border-left: 4px solid;
+    padding: .75rem 1.25rem;
+    margin-left: 0;
+    margin-right: 0;
+
+    > span {
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+
+    p {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      font-weight: 400;
+      font-style: italic;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  .sm-action-primary {
+    background: $purple;
+    color: white;
+
+    &:hover, &:focus {
+      background: darken($purple, 8%);
+      color: white;
+    }
+  }
+
   .sm-controls {
     border: 1px solid $border-color;
     border-radius: .5rem;
@@ -131,6 +188,16 @@
   }
 
   @media(max-width: 575px) {
+    .sm-summary-item {
+      font-size: .85rem;
+      overflow-wrap: break-word;
+    }
+    .sm-summary-number {
+      font-size: 2rem;
+    }
+    .sm-quote p {
+      font-size: 1.1rem;
+    }
     .sm-resource {
       gap: .65rem;
     }

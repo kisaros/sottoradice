@@ -1,0 +1,174 @@
+// Requires the shared .sm-project styles from Super Mario.
+.pm-project {
+  .pm-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+
+    label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    input {
+      accent-color: $purple;
+      margin-right: .25rem;
+    }
+  }
+
+  .pm-control-actions, .pm-game-actions, .pm-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+  }
+
+  .pm-group-six {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .pm-group-play, .pm-group-reset {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pm-group-play > span, .pm-group-reset {
+    color: $purple;
+  }
+
+  .pm-group-play:disabled, .pm-group-reset:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .pm-motion-result {
+    color: $purple;
+    font-weight: 500;
+  }
+
+  #pm-ggb {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #pm-status:empty {
+    display: none;
+  }
+
+  .pm-game {
+    display: flex;
+    align-items: stretch;
+    background: #f6f7f8;
+    border-radius: .5rem;
+    overflow: hidden;
+  }
+
+  .pm-game-preview {
+    flex: 1 1 50%;
+    min-width: 0;
+    background: #10101b;
+    display: flex;
+    align-items: center;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .pm-game-info {
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 1.5rem;
+
+    h3 {
+      margin: 0 0 .75rem;
+      font-weight: 500;
+    }
+  }
+
+  .pm-tech {
+    margin: 1rem 0;
+
+    span {
+      color: #505862;
+      background: #e9ecef;
+      border-radius: 2rem;
+      padding: .2rem .75rem;
+      font-size: .85rem;
+    }
+  }
+
+  .pm-keyboard {
+    font-size: .9rem;
+  }
+
+  .pm-game-actions a {
+    text-decoration: none;
+  }
+
+  .pm-concept {
+    border-top: 1px solid $border-color;
+    padding: 1rem 0;
+
+    > span {
+      font-size: 1.5rem;
+      margin-bottom: .75rem;
+    }
+
+    h4 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin: 0 0 .5rem;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pm-game {
+      flex-direction: column;
+    }
+    .pm-game-info {
+      padding: 1rem;
+    }
+  }
+}
+
+.pm-project {
+  .appunti-pdf {
+    overflow: hidden;
+  }
+
+  .pm-resource-icon {
+    flex-shrink: 0;
+  }
+
+  .pm-game-preview {
+    margin: 0;
+  }
+
+  @media (max-width: 575px) {
+    .pm-resource-icon {
+      display: none;
+    }
+  }
+}
+
+.pm-project {
+  .sm-role {
+    background: #f6f7f8;
+  }
+
+  .pm-code-accent {
+    color: #e83e8c;
+  }
+}

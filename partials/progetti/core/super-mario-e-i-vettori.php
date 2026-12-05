@@ -10,6 +10,16 @@ $smLessons = [
 ];
 ?>
 <div class="sm-project">
+    <section class="container mb-5" aria-label="La verifica in sintesi">
+        <div class="sm-summary">
+            <div class="sm-summary-item"><span
+                        class="sm-summary-number text-primary">6</span><span>Gruppi eterogenei</span></div>
+            <div class="sm-summary-item"><span class="sm-summary-number text-orange">3</span><span>Ruoli distinti</span>
+            </div>
+            <div class="sm-summary-item"><span class="sm-summary-number text-teal">1</span><span>Soluzione comune</span>
+            </div>
+        </div>
+    </section>
     <section class="container project-text mb-5" aria-labelledby="sm-lessons-title">
         <h2 class="text-left mb-0 pb-3" id="sm-lessons-title">Il percorso <span class="text-orange">didattico</span>
         </h2>
@@ -18,7 +28,7 @@ $smLessons = [
         <div class="appunti-pdf rounded-lg border">
             <?php foreach ($smLessons as $smLesson): ?>
                 <a class="sm-resource p-3 p-md-4" href="<?= $smUrl($smLesson[2]) ?>" target="_blank" rel="noopener">
-                    <span class="fa-regular fa-file-pdf fa-2x bg-purple-25 text-purple rounded-lg p-2"
+                    <span class="fa-regular fa-file-alt fa-lg bg-purple-25 text-purple rounded-lg p-2"
                           aria-hidden="true"></span>
                     <div class="sm-resource-text"><p class="pb-0"><?= htmlspecialchars($smLesson[0]) ?></p><small
                                 class="d-block text-secondary"><?= htmlspecialchars($smLesson[1]) ?></small></div>
@@ -31,8 +41,9 @@ $smLessons = [
     <section class="container project-text mb-5" aria-labelledby="sm-activity-title">
         <h2 class="text-left mb-0 pb-3" id="sm-activity-title">La verifica <span class="text-teal">collaborativa</span>
         </h2>
-        <p class="text-p-plus">Sei gruppi, tre ruoli, un’unica costruzione. Ogni gruppo lavora su un insieme di punti e
-            affronta esercizi di calcolo, rappresentazione e argomentazione. I contributi vengono poi riuniti nel piano
+        <p class="text-p-plus">Ogni gruppo lavora su un insieme di punti e
+            affronta esercizi di calcolo, rappresentazione e argomentazione. I risultati vengono poi rappresentati sul
+            piano
             cartesiano.</p>
         <div class="row sm-roles">
             <?php foreach ([['pencil', 'Disegnatore', 'Rappresentazione grafica e operazioni nel piano euclideo.'], ['calculator', 'Esecutore di calcoli', 'Determinazione delle componenti e svolgimento dei calcoli.'], ['clipboard-check', 'Teorico e controllore', 'Motivazione delle risposte e controllo dei risultati.']] as $smRole): ?>
@@ -45,8 +56,7 @@ $smLessons = [
             <?php endforeach; ?>
         </div>
         <h3 class="mt-3 mb-2 font-weight-500">Le sei schede di lavoro</h3>
-        <p class="text-p-plus">Le sei schede propongono esercizi analoghi su insiemi di punti differenti. Ogni gruppo
-            lavora autonomamente alla propria parte della costruzione.</p>
+        <p class="text-p-plus">Le sei schede propongono esercizi analoghi su insiemi di punti differenti. </p>
         <div class="row">
             <?php for ($smGroup = 1; $smGroup <= 6; $smGroup++): ?>
                 <div class="col-12 col-sm-6 col-lg-4 mb-3"><a class="sm-sheet border rounded-lg p-3 h-100"
@@ -61,20 +71,22 @@ $smLessons = [
     <section class="container project-text mb-5" aria-labelledby="sm-final-title">
         <h2 class="text-left mb-0 pb-3" id="sm-final-title"><span class="text-warning">La soluzione</span> inaspettata
         </h2>
-        <p class="font-italic text-p-plus mb-3">«Questa verifica è stata costruita per voi, perché ieri una domanda è
-            rimasta senza risposta».</p>
+        <blockquote class="sm-quote border-warning mb-4">
+            <span class="fa fa-quote-left text-warning" aria-hidden="true"></span>
+            <p>«Questa verifica è stata costruita per voi, perché ieri una domanda è rimasta senza risposta».</p>
+        </blockquote>
         <p class="text-p-plus">Al termine della verifica, mostro la soluzione comune alla LIM e gli studenti scoprono
             così qual era uno dei miei videogiochi preferiti.</p>
-        <button type="button" class="sm-action bg-purple text-purple" id="sm-reveal" aria-expanded="false"
+        <button type="button" class="sm-action sm-action-primary" id="sm-reveal" aria-expanded="false"
                 aria-controls="sm-panel">Mostra la
             costruzione finale
         </button>
         <div id="sm-panel" hidden class="mt-3">
             <div class="sm-controls" id="sm-controls" hidden>
-                <p class="text-p-plus">Esplora la costruzione mostrando o nascondendo i contributi dei singoli
+                <p class="text-p-plus">Esplora la costruzione mostrando o nascondendo le soluzioni dei singoli
                     gruppi.</p>
                 <fieldset>
-                    <legend>Contributi dei gruppi</legend>
+                    <legend>Soluzioni dei gruppi</legend>
                     <div class="sm-options">
                         <?php for ($smGroup = 1; $smGroup <= 6; $smGroup++): ?><label><input type="checkbox"
                                                                                              data-sm-group="<?= $smGroup - 1 ?>"

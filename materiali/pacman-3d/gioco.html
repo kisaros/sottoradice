@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pac-Man 3D Cartesiano</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #111;
+            font-family: sans-serif;
+        }
+
+        #ui {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            min-width: 260px;
+            border: 1px solid #333;
+            user-select: none;
+        }
+
+        a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .stat {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        #stato {
+            font-weight: bold;
+            color: #44ff44;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="ui">
+    <a href="../../progetti/pac-man-3d">← Torna alla pagina precedente</a>
+    <h3 style="margin: 10px 0;">Pac-Man 3D Cartesiano</h3>
+    <p style="font-size: 13px; color: #ccc;">Usa le <b>Frecce</b> per muoverti (<b>R</b> per riavviare).</p>
+    <div class="stat" id="coordinate">Posizione: X = 0, Y = 0</div>
+    <div class="stat" id="punteggio">Punteggio: 0</div>
+    <div id="stato">In gioco</div>
+</div>
+
+<canvas id="gioco"></canvas>
+
+<script>
+    const canvas = document.getElementById('gioco');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const scala = 34;
+    const OFFSET = 8; // La griglia va da -8 a +8 (indice matrice 0..16)
+
+    // Mappa 17x17: 1 = Muro, 0 = Puntino, 2 = Vuoto
+    const mappaIniziale = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 0, 1, 1, 2, 2, 2, 1, 1, 0, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 0, 1, 2, 2, 2, 2, 2, 1, 0, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 1, 1, 1, 2, 1, 1, 1, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1],
+        [1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1],
+        [1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    ];
+
+    let mappa = [];
+    let px = 0, py = 2; // Spawn Pac-Man (corrisponde a riga 10, col 8)
+    let punteggio = 0;
+    let gameOver = false;
+    let fantasmi = [];
+
+    function initGioco() {
+        mappa = mappaIniziale.map(riga => [...riga]);
+        px = 0;
+        py = 2;
+        punteggio = 0;
+        gameOver = false;
+        mappa[py + OFFSET][px + OFFSET] = 2;
+
+        fantasmi = [
+            {x: -1, y: -1, dx: 1, dy: 0, colore: '#ff2a2a'}, // Rosso
+            {x: 1, y: -1, dx: -1, dy: 0, colore: '#ff88cc'}, // Rosa
+            {x: -1, y: 0, dx: 0, dy: -1, colore: '#00e5ff'}, // Ciano
+            {x: 1, y: 0, dx: 0, dy: -1, colore: '#ff9900'}  // Arancione
+        ];
+
+        aggiornaUI();
+    }
+
+    // Proiezione 3D isometrica sul piano cartesiano
+    function proietta3D(x, y, z) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 + 40;
+        const sx = cx + (x - y) * scala * 0.86;
+        const sy = cy + (x + y) * scala * 0.5 - z * scala;
+        return {x: sx, y: sy};
+    }
+
+    // Verifica se una cella cartesiana (x, y) è attraversabile
+    function isLibero(x, y) {
+        const col = x + OFFSET;
+        const row = y + OFFSET;
+        if (row < 0 || row >= 17 || col < 0 || col >= 17) return false;
+        return mappa[row][col] !== 1;
+    }
+
+    // Disegna un cubo 3D isometrico centrato su (x, y)
+    function disegnaCubo(x, y, altezza) {
+        const r = 0.48; // Leggermente meno di 0.5 per lasciare un filo di bordo
+        // Vertici base (z = 0)
+        const b0 = proietta3D(x - r, y - r, 0);
+        const b1 = proietta3D(x + r, y - r, 0);
+        const b2 = proietta3D(x + r, y + r, 0);
+        const b3 = proietta3D(x - r, y + r, 0);
+        // Vertici superiori (z = altezza)
+        const t0 = proietta3D(x - r, y - r, altezza);
+        const t1 = proietta3D(x + r, y - r, altezza);
+        const t2 = proietta3D(x + r, y + r, altezza);
+        const t3 = proietta3D(x - r, y + r, altezza);
+
+        // Faccia destra (x + r) - illuminazione media
+        ctx.fillStyle = '#1938a8';
+        ctx.beginPath();
+        ctx.moveTo(b1.x, b1.y);
+        ctx.lineTo(b2.x, b2.y);
+        ctx.lineTo(t2.x, t2.y);
+        ctx.lineTo(t1.x, t1.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Faccia sinistra (y + r) - in ombra
+        ctx.fillStyle = '#112573';
+        ctx.beginPath();
+        ctx.moveTo(b3.x, b3.y);
+        ctx.lineTo(b2.x, b2.y);
+        ctx.lineTo(t2.x, t2.y);
+        ctx.lineTo(t3.x, t3.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Faccia superiore (z = altezza) - illuminata
+        ctx.fillStyle = '#2956e8';
+        ctx.strokeStyle = '#5c85ff';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(t0.x, t0.y);
+        ctx.lineTo(t1.x, t1.y);
+        ctx.lineTo(t2.x, t2.y);
+        ctx.lineTo(t3.x, t3.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+
+    function disegnaPuntino(x, y) {
+        const pos = proietta3D(x, y, 0.25);
+        ctx.fillStyle = '#ffdf80';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function disegnaPacMan(x, y) {
+        const ombra = proietta3D(x, y, 0);
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.beginPath();
+        ctx.ellipse(ombra.x, ombra.y, 15, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pos = proietta3D(x, y, 0.55);
+        const grad = ctx.createRadialGradient(pos.x - 5, pos.y - 5, 2, pos.x, pos.y, 17);
+        grad.addColorStop(0, '#ffffaa');
+        grad.addColorStop(1, '#e6b800');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 17, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function disegnaFantasma(f) {
+        const ombra = proietta3D(f.x, f.y, 0);
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.beginPath();
+        ctx.ellipse(ombra.x, ombra.y, 14, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const base = proietta3D(f.x, f.y, 0.15);
+        const testa = proietta3D(f.x, f.y, 0.65);
+        const raggio = 15;
+
+        // Corpo cilindrico + cupola superiore
+        ctx.fillStyle = f.colore;
+        ctx.beginPath();
+        ctx.arc(testa.x, testa.y, raggio, Math.PI, 0);
+        ctx.lineTo(base.x + raggio, base.y);
+        ctx.lineTo(base.x - raggio, base.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Occhi
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(testa.x - 5, testa.y - 2, 4, 0, Math.PI * 2);
+        ctx.arc(testa.x + 5, testa.y - 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#002266';
+        ctx.beginPath();
+        ctx.arc(testa.x - 4 + f.dx * 1.5, testa.y - 2 + f.dy * 1.5, 2, 0, Math.PI * 2);
+        ctx.arc(testa.x + 6 + f.dx * 1.5, testa.y - 2 + f.dy * 1.5, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function disegna() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 1. Griglia cartesiana sul pavimento
+        ctx.lineWidth = 1;
+        for (let i = -8; i <= 8; i++) {
+            ctx.strokeStyle = (i === 0) ? '#555' : '#222';
+            let p1 = proietta3D(i, -8, 0), p2 = proietta3D(i, 8, 0);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+
+            let p3 = proietta3D(-8, i, 0), p4 = proietta3D(8, i, 0);
+            ctx.beginPath();
+            ctx.moveTo(p3.x, p3.y);
+            ctx.lineTo(p4.x, p4.y);
+            ctx.stroke();
+        }
+
+        // 2. Assi X (Rosso), Y (Blu), Z (Verde)
+        const origine = proietta3D(0, 0, 0);
+        const asseX = proietta3D(9.5, 0, 0);
+        const asseY = proietta3D(0, 9.5, 0);
+        const asseZ = proietta3D(0, 0, 4.5);
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#ff4444';
+        ctx.beginPath();
+        ctx.moveTo(origine.x, origine.y);
+        ctx.lineTo(asseX.x, asseX.y);
+        ctx.stroke();
+        ctx.strokeStyle = '#4488ff';
+        ctx.beginPath();
+        ctx.moveTo(origine.x, origine.y);
+        ctx.lineTo(asseY.x, asseY.y);
+        ctx.stroke();
+        ctx.strokeStyle = '#44ff44';
+        ctx.beginPath();
+        ctx.moveTo(origine.x, origine.y);
+        ctx.lineTo(asseZ.x, asseZ.y);
+        ctx.stroke();
+
+        // 3. Raccolta oggetti 3D e ordinamento per profondità (Painter's Algorithm)
+        let oggetti = [];
+
+        for (let r = 0; r < 17; r++) {
+            for (let c = 0; c < 17; c++) {
+                const x = c - OFFSET;
+                const y = r - OFFSET;
+                if (mappa[r][c] === 1) {
+                    oggetti.push({tipo: 'muro', x, y, depth: x + y});
+                } else if (mappa[r][c] === 0) {
+                    oggetti.push({tipo: 'puntino', x, y, depth: x + y});
+                }
+            }
+        }
+
+        oggetti.push({tipo: 'pacman', x: px, y: py, depth: px + py + 0.1});
+        fantasmi.forEach(f => {
+            oggetti.push({tipo: 'fantasma', ref: f, depth: f.x + f.y + 0.1});
+        });
+
+        // Ordina dal più lontano (depth minore) al più vicino (depth maggiore)
+        oggetti.sort((a, b) => a.depth - b.depth);
+
+        // 4. Disegna tutto nell'ordine corretto
+        for (const obj of oggetti) {
+            if (obj.tipo === 'muro') disegnaCubo(obj.x, obj.y, 0.85);
+            else if (obj.tipo === 'puntino') disegnaPuntino(obj.x, obj.y);
+            else if (obj.tipo === 'pacman') disegnaPacMan(obj.x, obj.y);
+            else if (obj.tipo === 'fantasma') disegnaFantasma(obj.ref);
+        }
+    }
+
+    function muoviFantasmi() {
+        if (gameOver) return;
+
+        const direzioni = [
+            {dx: 1, dy: 0}, {dx: -1, dy: 0},
+            {dx: 0, dy: 1}, {dx: 0, dy: -1}
+        ];
+
+        for (const f of fantasmi) {
+            // Trova direzioni valide escludendo il ritorno immediato indietro
+            let valide = direzioni.filter(d => {
+                const isOpposto = (d.dx === -f.dx && d.dy === -f.dy);
+                return !isOpposto && isLibero(f.x + d.dx, f.y + d.dy);
+            });
+
+            // Se è in un vicolo cieco, permetti di tornare indietro
+            if (valide.length === 0) {
+                valide = direzioni.filter(d => isLibero(f.x + d.dx, f.y + d.dy));
+            }
+
+            if (valide.length > 0) {
+                // 70% probabilità di avvicinarsi a Pac-Man, 30% casuale
+                let scelta;
+                if (Math.random() < 0.7) {
+                    valide.sort((a, b) => {
+                        const distA = Math.hypot((f.x + a.dx) - px, (f.y + a.dy) - py);
+                        const distB = Math.hypot((f.x + b.dx) - px, (f.y + b.dy) - py);
+                        return distA - distB;
+                    });
+                    scelta = valide[0];
+                } else {
+                    scelta = valide[Math.floor(Math.random() * valide.length)];
+                }
+
+                f.dx = scelta.dx;
+                f.dy = scelta.dy;
+                f.x += f.dx;
+                f.y += f.dy;
+            }
+        }
+
+        controllaCollisioni();
+        disegna();
+    }
+
+    function controllaCollisioni() {
+        // Controlla se Pac-Man mangia un puntino
+        if (mappa[py + OFFSET][px + OFFSET] === 0) {
+            mappa[py + OFFSET][px + OFFSET] = 2;
+            punteggio += 10;
+        }
+
+        // Controlla vittoria (nessun puntino rimasto)
+        const puntiniRimasti = mappa.some(riga => riga.includes(0));
+        if (!puntiniRimasti) {
+            gameOver = true;
+            document.getElementById('stato').innerText = 'HAI VINTO! Premi R';
+            document.getElementById('stato').style.color = '#ffcc00';
+        }
+
+        // Controlla scontro con un fantasma
+        for (const f of fantasmi) {
+            if (f.x === px && f.y === py) {
+                gameOver = true;
+                document.getElementById('stato').innerText = 'GAME OVER! Premi R';
+                document.getElementById('stato').style.color = '#ff4444';
+            }
+        }
+
+        aggiornaUI();
+    }
+
+    function aggiornaUI() {
+        document.getElementById('coordinate').innerText = `Posizione: X = ${px}, Y = ${py}`;
+        document.getElementById('punteggio').innerText = `Punteggio: ${punteggio}`;
+        if (!gameOver) {
+            document.getElementById('stato').innerText = 'In gioco';
+            document.getElementById('stato').style.color = '#44ff44';
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'r') {
+            initGioco();
+            disegna();
+            return;
+        }
+
+        if (gameOver) return;
+
+        let nx = px, ny = py;
+        if (e.key === 'ArrowUp') ny--;
+        if (e.key === 'ArrowDown') ny++;
+        if (e.key === 'ArrowLeft') nx--;
+        if (e.key === 'ArrowRight') nx++;
+
+        if ((nx !== px || ny !== py) && isLibero(nx, ny)) {
+            px = nx;
+            py = ny;
+            controllaCollisioni();
+            disegna();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        disegna();
+    });
+
+    // Loop movimento fantasmi ogni 450 millisecondi
+    setInterval(muoviFantasmi, 450);
+
+    initGioco();
+    disegna();
+</script>
+</body>
+</html>

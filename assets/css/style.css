@@ -8587,6 +8587,45 @@ quote {
   border-radius: .25rem; }
   .sm-project .sm-action:hover {
     background: rgba(95, 49, 177, 0.08); }
+.sm-project .sm-summary {
+  display: flex;
+  background: rgba(95, 49, 177, 0.04);
+  padding: 1.5rem 0; }
+.sm-project .sm-summary-item {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  padding: .5rem;
+  font-weight: 400; }
+  .sm-project .sm-summary-item + .sm-summary-item {
+    border-left: 1px solid rgba(0, 0, 0, 0.17); }
+.sm-project .sm-summary-number {
+  display: block;
+  font-size: 2.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: .4rem; }
+.sm-project .sm-quote {
+  border-left: 4px solid;
+  padding: .75rem 1.25rem;
+  margin-left: 0;
+  margin-right: 0; }
+  .sm-project .sm-quote > span {
+    font-size: 1.5rem;
+    margin-bottom: .5rem; }
+  .sm-project .sm-quote p {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-weight: 400;
+    font-style: italic;
+    margin: 0;
+    padding: 0; }
+.sm-project .sm-action-primary {
+  background: #5f31b1;
+  color: white; }
+  .sm-project .sm-action-primary:hover, .sm-project .sm-action-primary:focus {
+    background: #4e2891;
+    color: white; }
 .sm-project .sm-controls {
   border: 1px solid rgba(0, 0, 0, 0.17);
   border-radius: .5rem;
@@ -8610,11 +8649,124 @@ quote {
 .sm-project #sm-status:empty {
   display: none; }
 @media (max-width: 575px) {
+  .sm-project .sm-summary-item {
+    font-size: .85rem;
+    overflow-wrap: break-word; }
+  .sm-project .sm-summary-number {
+    font-size: 2rem; }
+  .sm-project .sm-quote p {
+    font-size: 1.1rem; }
   .sm-project .sm-resource {
     gap: .65rem; }
   .sm-project .sm-resource > .fa-regular {
     display: none; }
   .sm-project .sm-resource-meta {
     gap: .35rem; } }
+
+.pm-project .pm-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem; }
+  .pm-project .pm-options label {
+    margin: 0;
+    cursor: pointer; }
+  .pm-project .pm-options input {
+    accent-color: #5f31b1;
+    margin-right: .25rem; }
+.pm-project .pm-control-actions, .pm-project .pm-game-actions, .pm-project .pm-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem; }
+.pm-project .pm-group-six {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem; }
+.pm-project .pm-group-play, .pm-project .pm-group-reset {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  cursor: pointer; }
+.pm-project .pm-group-play > span, .pm-project .pm-group-reset {
+  color: #5f31b1; }
+.pm-project .pm-group-play:disabled, .pm-project .pm-group-reset:disabled {
+  opacity: .5;
+  cursor: not-allowed; }
+.pm-project .pm-motion-result {
+  color: #5f31b1;
+  font-weight: 500; }
+.pm-project #pm-ggb {
+  width: 100%;
+  overflow: hidden; }
+.pm-project #pm-status:empty {
+  display: none; }
+.pm-project .pm-game {
+  display: flex;
+  align-items: stretch;
+  background: #f6f7f8;
+  border-radius: .5rem;
+  overflow: hidden; }
+.pm-project .pm-game-preview {
+  flex: 1 1 50%;
+  min-width: 0;
+  background: #10101b;
+  display: flex;
+  align-items: center; }
+  .pm-project .pm-game-preview img {
+    display: block;
+    width: 100%;
+    height: auto; }
+.pm-project .pm-game-info {
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 1.5rem; }
+  .pm-project .pm-game-info h3 {
+    margin: 0 0 .75rem;
+    font-weight: 500; }
+.pm-project .pm-tech {
+  margin: 1rem 0; }
+  .pm-project .pm-tech span {
+    color: #505862;
+    background: #e9ecef;
+    border-radius: 2rem;
+    padding: .2rem .75rem;
+    font-size: .85rem; }
+.pm-project .pm-keyboard {
+  font-size: .9rem; }
+.pm-project .pm-game-actions a {
+  text-decoration: none; }
+.pm-project .pm-concept {
+  border-top: 1px solid rgba(0, 0, 0, 0.17);
+  padding: 1rem 0; }
+  .pm-project .pm-concept > span {
+    font-size: 1.5rem;
+    margin-bottom: .75rem; }
+  .pm-project .pm-concept h4 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: 0 0 .5rem; }
+  .pm-project .pm-concept p {
+    margin: 0; }
+@media (max-width: 767px) {
+  .pm-project .pm-game {
+    flex-direction: column; }
+  .pm-project .pm-game-info {
+    padding: 1rem; } }
+
+.pm-project .appunti-pdf {
+  overflow: hidden; }
+.pm-project .pm-resource-icon {
+  flex-shrink: 0; }
+.pm-project .pm-game-preview {
+  margin: 0; }
+@media (max-width: 575px) {
+  .pm-project .pm-resource-icon {
+    display: none; } }
+
+.pm-project .sm-role {
+  background: #f6f7f8; }
+.pm-project .pm-code-accent {
+  color: #e83e8c; }
 
 /*# sourceMappingURL=style.css.map */

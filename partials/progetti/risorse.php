@@ -11,7 +11,7 @@
 
                 <div class="d-flex align-items-center">
 
-                    <span class="d-none d-md-block fa-regular fa-file-pdf fa-2x rounded-lg bg-purple-25 text-purple p-2"></span>
+                    <span class="d-none d-md-block fa-regular fa-file-alt fa-lg rounded-lg bg-purple-25 text-purple p-2"></span>
 
                     <div class="mx-md-3 mb-2 mb-md-0">
 

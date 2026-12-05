@@ -4,13 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="super mario + nuovo layout hero progetti su due colonne">
+    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="riduzione grandezza figure (e quindi baner) in chi siamo e progetti page">
+      <change afterPath="$PROJECT_DIR$/assets/scss/pages/_pacman-3d.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/scss/pages/_progetti.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/pages/_progetti.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/chi-siamo.php" beforeDir="false" afterPath="$PROJECT_DIR$/chi-siamo.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/progetti.php" beforeDir="false" afterPath="$PROJECT_DIR$/progetti.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/progetti/progetto.php" beforeDir="false" afterPath="$PROJECT_DIR$/progetti/progetto.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/scss/pages/_super-mario-e-i-vettori.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/pages/_super-mario-e-i-vettori.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/scss/style.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/style.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/materiali/super-mario-e-i-vettori/vettori.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/materiali/super-mario-e-i-vettori/vettori.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/progetti/core/super-mario-e-i-vettori.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/progetti/core/super-mario-e-i-vettori.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/progetti/risorse.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/progetti/risorse.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,7 +142,7 @@
       <workItem from="1788051073314" duration="2262000" />
       <workItem from="1790776599196" duration="592000" />
       <workItem from="1790778936183" duration="67840000" />
-      <workItem from="1796308866452" duration="12551000" />
+      <workItem from="1796308866452" duration="19094000" />
     </task>
     <task id="LOCAL-00001" summary="php 8.3.30 sostituzione strftime">
       <option name="closed" value="true" />
@@ -382,7 +384,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796423746828</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="riduzione grandezza figure (e quindi baner) in chi siamo e progetti page">
+      <option name="closed" value="true" />
+      <created>1796426495454</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1796426495454</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -400,7 +410,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="php 8.3.30 catechesi" />
     <MESSAGE value="php 8.3.30 giornale" />
     <MESSAGE value="php 8.3.30 backend e login" />
     <MESSAGE value="php 8.3.30 backend giornale" />
@@ -425,7 +434,8 @@
     <MESSAGE value="varie" />
     <MESSAGE value="pagine dinamiche progetto" />
     <MESSAGE value="super mario + nuovo layout hero progetti su due colonne" />
-    <option name="LAST_COMMIT_MESSAGE" value="super mario + nuovo layout hero progetti su due colonne" />
+    <MESSAGE value="riduzione grandezza figure (e quindi baner) in chi siamo e progetti page" />
+    <option name="LAST_COMMIT_MESSAGE" value="riduzione grandezza figure (e quindi baner) in chi siamo e progetti page" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
