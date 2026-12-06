@@ -4,14 +4,34 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="card progetti con gestione da db">
+    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="chi siamo con integrazione poc">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/scss/_custom.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/_custom.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/scss/bootstrap/_variables.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/bootstrap/_variables.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/scss/pages/_chi-siamo.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/pages/_chi-siamo.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/chi-siamo.php" beforeDir="false" afterPath="$PROJECT_DIR$/chi-siamo.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/partials/chi-siamo/team.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/chi-siamo/team.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/1.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/1.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/10.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/10.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/11.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/11.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/12.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/12.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/13.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/13.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/14.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/14.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/16.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/16.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/17.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/17.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/18.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/18.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/19.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/19.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/20.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/20.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/21.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/21.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/22.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/22.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/23.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/23.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/24.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/24.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/4.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/4.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/5.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/5.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/6.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/6.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/7.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/7.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/8.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/8.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/poc-a-poc/9.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/foto/poc-a-poc/9.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/chi-siamo/poc.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/chi-siamo/poc.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -141,7 +161,7 @@
       <workItem from="1788051073314" duration="2262000" />
       <workItem from="1790776599196" duration="592000" />
       <workItem from="1790778936183" duration="67840000" />
-      <workItem from="1796308866452" duration="30571000" />
+      <workItem from="1796308866452" duration="44157000" />
     </task>
     <task id="LOCAL-00001" summary="php 8.3.30 sostituzione strftime">
       <option name="closed" value="true" />
@@ -423,7 +443,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796549756698</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="chi siamo con integrazione poc">
+      <option name="closed" value="true" />
+      <created>1796568344021</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1796568344021</updated>
+    </task>
+    <option name="localTasksCounter" value="37" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -441,7 +469,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="bug fix link approfondimenti bibbia" />
     <MESSAGE value="btn prev commenti bibbia, sfondo bianco" />
     <MESSAGE value="inizio sottoradice" />
     <MESSAGE value="home + chi siamo sottoradice" />
@@ -466,7 +493,8 @@
     <MESSAGE value="progetto: banner image" />
     <MESSAGE value="progetto: banner image +" />
     <MESSAGE value="card progetti con gestione da db" />
-    <option name="LAST_COMMIT_MESSAGE" value="card progetti con gestione da db" />
+    <MESSAGE value="chi siamo con integrazione poc" />
+    <option name="LAST_COMMIT_MESSAGE" value="chi siamo con integrazione poc" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
