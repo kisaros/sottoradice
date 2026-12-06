@@ -80,7 +80,7 @@
 }
 
 .hero {
-  figure {
+  figure, img {
     max-height: 200px;
     @media (min-width: 768px) {
       max-height: 300px;
