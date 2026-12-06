@@ -62,6 +62,13 @@ include_once 'partials/head.php';
     </section>
 
 
+    <!-- POC-a-POC -->
+
+    <section class="poc-section mb-5">
+        <?php include 'partials/chi-siamo/poc.php'; ?>
+    </section>
+
+
     <!-- collabora con noi -->
 
     <section class="bg-primary py-5">

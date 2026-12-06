@@ -1054,6 +1054,10 @@ iframe {
 /* 09. BACKGROUND COLOR */
 /**/
 
+.bg-surface-light {
+  background-color: $surface-light;
+}
+
 .bg-success-25 {
   background-color: rgba(102,187,106,.25);
 }
