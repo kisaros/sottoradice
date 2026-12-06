@@ -4,10 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="progetto: banner image">
+    <list default="true" id="9803a0f7-dbde-4a13-a4c7-4cd875e27d4b" name="Changes" comment="progetto: banner image +">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/scss/pages/_progetti.scss" beforeDir="false" afterPath="$PROJECT_DIR$/assets/scss/pages/_progetti.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/materiali/pacman-3d/gioco.html" beforeDir="false" afterPath="$PROJECT_DIR$/materiali/pacman-3d/gioco.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/home/progetti.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/home/progetti.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/progetti/core/pac-man-3d.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/progetti/core/pac-man-3d.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partials/progetti/progetti.php" beforeDir="false" afterPath="$PROJECT_DIR$/partials/progetti/progetti.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -137,7 +141,7 @@
       <workItem from="1788051073314" duration="2262000" />
       <workItem from="1790776599196" duration="592000" />
       <workItem from="1790778936183" duration="67840000" />
-      <workItem from="1796308866452" duration="21236000" />
+      <workItem from="1796308866452" duration="24341000" />
     </task>
     <task id="LOCAL-00001" summary="php 8.3.30 sostituzione strftime">
       <option name="closed" value="true" />
@@ -403,7 +407,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796514324763</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="progetto: banner image +">
+      <option name="closed" value="true" />
+      <created>1796515289319</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1796515289319</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -421,7 +433,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="php 8.3.30 backend giornale" />
     <MESSAGE value="bug fix home?pensiero mobile (non caricava i file javascript)" />
     <MESSAGE value="bug fix link approfondimenti bibbia" />
     <MESSAGE value="btn prev commenti bibbia, sfondo bianco" />
@@ -446,7 +457,8 @@
     <MESSAGE value="riduzione grandezza figure (e quindi baner) in chi siamo e progetti page" />
     <MESSAGE value="pacman" />
     <MESSAGE value="progetto: banner image" />
-    <option name="LAST_COMMIT_MESSAGE" value="progetto: banner image" />
+    <MESSAGE value="progetto: banner image +" />
+    <option name="LAST_COMMIT_MESSAGE" value="progetto: banner image +" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

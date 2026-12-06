@@ -7236,6 +7236,52 @@ quote {
     .hero figure, .hero img {
       max-height: 400px; } }
 
+.project-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 1.5rem; }
+  @media (min-width: 768px) {
+    .project-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden; }
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0; }
+  .project-card__picture {
+    display: block;
+    flex: 0 0 auto; }
+    .project-card__picture img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center; }
+  .project-card--featured {
+    grid-column: 1 / -1; }
+    @media (min-width: 768px) {
+      .project-card--featured {
+        flex-direction: row-reverse; }
+        .project-card--featured .project-card__picture {
+          position: relative;
+          width: 50%;
+          min-height: 267px; }
+          .project-card--featured .project-card__picture img {
+            position: absolute;
+            height: 100%; } }
+  .project-card .team-foto .profile-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+    background-color: #f8f9fa; }
+
 .scompolab-section {
   position: relative; }
 

@@ -19,7 +19,7 @@ $pmUrl = function ($file) use ($pmBase) {
         <p class="text-p-plus">Dall'equazione della superficie sferica allo studio della posizione reciproca tra sfera e
             piano.</p>
         <div class="appunti-pdf rounded-lg border">
-            <a class="sm-resource p-3 p-md-4" href="<?= $pmUrl('sfera-nello-spazio-cartesiano.pdf') ?>" download>
+            <a class="sm-resource p-3 p-md-4" href="<?= $pmUrl('sfera-nello-spazio-cartesiano.pdf') ?>" target="_blank">
                 <span class="fa-regular fa-file-alt fa-lg bg-purple-25 text-purple rounded-lg p-2"
                       aria-hidden="true"></span>
                 <div class="sm-resource-text"><p class="pb-0">La sfera nello spazio cartesiano</p><small
@@ -56,7 +56,7 @@ $pmUrl = function ($file) use ($pmBase) {
             il quesito assegnato (3a–3f).</p>
         <?php if (is_file(__DIR__ . '/../../../materiali/pacman-3d/esercitazione-sfera.pdf')): ?>
             <div class="appunti-pdf rounded-lg border mb-4">
-                <a class="sm-resource p-3 p-md-4" href="<?= $pmUrl('esercitazione-sfera.pdf') ?>" download>
+                <a class="sm-resource p-3 p-md-4" href="<?= $pmUrl('esercitazione-sfera.pdf') ?>" target="_blank">
                     <span class="fa-regular fa-file-alt fa-lg bg-purple-25 text-purple rounded-lg p-2"
                           aria-hidden="true"></span>
                     <div class="sm-resource-text"><p class="pb-0">Sfera e posizione reciproca sfera/piano</p><small
@@ -107,7 +107,7 @@ $pmUrl = function ($file) use ($pmBase) {
     </section>
     <section class="container project-text mb-5">
         <h2 class="text-left mb-0 pb-3">Dalla matematica <span class="pm-code-accent">al codice</span></h2>
-        <p class="text-p-plus">A questo progetto si aggiunge il contributo di uno dei miei studenti, Manuel Gulino
+        <p class="text-p-plus">A questo progetto si aggiunge il contributo di uno dei miei studenti, <strong>Manuel Gulino</strong>
             (classe 3AINF a.s. 2026/27) che, durante un
             percorso POC per l'orientamento al mondo del lavoro in ambito ICT, ha sviluppato autonomamente a casa una
             versione semplificata di Pac-Man in JavaScript.</p>
