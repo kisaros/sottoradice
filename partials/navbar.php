@@ -226,24 +226,17 @@ $isProgetti = str_contains($requestPath, '/progetti');
                 <span class="sr-menu-sub-name">La tombola matematica</span>
             </a>
 
-            <a href="<?php echo $dominio ?>progetti/la-scuola-pitagorica-e-radice-di-2/"
-               class="sr-menu-sub-item"
-               title="La scuola pitagorica e √2">
-                <span class="sr-menu-sub-dot bg-pink"></span>
-                <span class="sr-menu-sub-name">La scuola pitagorica e √2</span>
-            </a>
-
             <a href="<?php echo $dominio ?>progetti/pac-man-3d/"
                class="sr-menu-sub-item"
                title="Pac-Man 3D">
-                <span class="sr-menu-sub-dot bg-purple"></span>
+                <span class="sr-menu-sub-dot bg-pink"></span>
                 <span class="sr-menu-sub-name">Pac-Man 3D</span>
             </a>
 
             <a href="<?php echo $dominio ?>progetti/super-mario-e-i-vettori/"
                class="sr-menu-sub-item"
                title="Super Mario e i vettori">
-                <span class="sr-menu-sub-dot bg-warning"></span>
+                <span class="sr-menu-sub-dot bg-purple"></span>
                 <span class="sr-menu-sub-name">Super Mario e i vettori</span>
             </a>
 
