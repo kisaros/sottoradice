@@ -46,3 +46,45 @@ document.querySelectorAll('a[href="#pitagorica"]').forEach(a=>a.addEventListener
   desktop.addEventListener('change',render); tablet.addEventListener('change',render);
   controls.hidden=false; render();
 })();
+
+// Menu mobile
+(() => {
+  const navbar = document.querySelector('.navbar-poc');
+  if (!navbar) return;
+
+  const toggler = navbar.querySelector('.navbar-toggler');
+  const menu = navbar.querySelector('#menu');
+
+  if (!toggler || !menu) return;
+
+  function setMenu(open) {
+    menu.classList.toggle('show', open);
+
+    document.body.classList.toggle(
+        'poc-menu-open', open
+    );
+
+    toggler.setAttribute('aria-expanded', String(open));
+
+    toggler.setAttribute(
+        'aria-label',
+        open ? 'Chiudi menu' : 'Apri menu'
+    );
+  }
+
+  toggler.addEventListener('click', () => {
+    setMenu(!menu.classList.contains('show'));
+  });
+
+  menu.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 992) setMenu(false);
+  });
+})();
